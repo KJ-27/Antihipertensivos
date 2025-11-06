@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Antihipertensivos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2a9d8f; /* Un verde/teal para tema cardiovascular */
+            --secondary: #264653;
+            --accent: #e76f51;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #2a9d8f;
+            --warning: #e9c46a;
+            --info: #457b9d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f1faee 0%, #e0f2f1 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        nav a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .hero {
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .hero p {
+            font-size: 1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .section {
+            padding: 2rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+        
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 2rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            gap: 15px;
+        }
+        
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .definition-icon { background: linear-gradient(135deg, #2a9d8f, #457b9d); }
+        .classification-icon { background: linear-gradient(135deg, #e76f51, #f4a261); }
+        .drug-icon { background: linear-gradient(135deg, #264653, #2a9d8f); }
+        .effect-icon { background: linear-gradient(135deg, #e9c46a, #e76f51); }
+        
+        .card-title {
+            font-size: 1.3rem;
+            color: var(--dark);
+        }
+        
+        .card-content {
+            color: #555;
+        }
+        
+        .card-content ul {
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+        
+        .card-content li {
+            margin-bottom: 8px;
+        }
+        
+        .highlight {
+            background: rgba(231, 111, 81, 0.1);
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        
+        .drug-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            display: block;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .drug-table th {
+            background: var(--primary);
+            color: white;
+            padding: 12px 10px;
+            text-align: left;
+            white-space: nowrap;
+        }
+        
+        .drug-table td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #eee;
+            white-space: nowrap;
+        }
+        
+        .drug-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .drug-table tr:nth-child(even) {
+            background: rgba(0,0,0,0.02);
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #eee;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .tab {
+            padding: 10px 15px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        
+        .tab.active {
+            border-bottom: 3px solid var(--primary);
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 200px;
+            margin: 10px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section li {
+            margin-bottom: 8px;
+        }
+        
+        .footer-section a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #aaa;
+        }
+        
+        .print-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .print-button:hover {
+            background: var(--accent);
+            transform: scale(1.1);
+        }
+
+        /* --- Media Queries for Responsiveness --- */
+        @media (max-width: 768px) {
+            .header-content { flex-direction: column; text-align: center; }
+            .logo h1 { font-size: 1.8rem; }
+            nav ul { margin-top: 15px; }
+            .hero h2 { font-size: 1.8rem; }
+            .section-title { font-size: 1.6rem; }
+            .cards-container { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            body { font-size: 15px; }
+            .container { padding: 0 15px; }
+            .logo i { font-size: 1.8rem; }
+            .logo h1 { font-size: 1.5rem; }
+            nav a { font-size: 0.85rem; padding: 6px 10px; }
+            .hero h2 { font-size: 1.6rem; }
+            .card { padding: 15px; }
+            .card-title { font-size: 1.2rem; }
+            .card-icon { width: 40px; height: 40px; font-size: 1.2rem; }
+            .section-title { font-size: 1.5rem; }
+            .drug-table th, .drug-table td { padding: 8px 6px; font-size: 0.85rem; }
+        }
+        
+        @media print {
+            header, .print-button, .footer { display: none; }
+            body { background: white; }
+            .card { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <h1>Guía de Antihipertensivos</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#definicion">Definición</a></li>
+                    <li><a href="#clasificacion">Clasificación PA</a></li>
+                    <li><a href="#farmacos">Fármacos</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <div class="container">
+            <h2>Manejo Farmacológico de la Hipertensión Arterial</h2>
+            <p>Una guía visual y estructurada para entender los principales grupos de fármacos antihipertensivos, sus mecanismos, usos y efectos adversos.</p>
+        </div>
+    </section>
+    
+    <section id="definicion" class="section">
+        <div class="container">
+            <h2 class="section-title">🩺 ¿Qué es la Hipertensión Arterial?</h2>
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon definition-icon">
+                        <i class="fas fa-stethoscope"></i>
+                    </div>
+                    <h3 class="card-title">Definición</h3>
+                </div>
+                <div class="card-content">
+                    <p>La hipertensión arterial (HTA) es una condición médica caracterizada por un <span class="highlight">incremento continuo de las cifras de presión arterial por encima de 139/89 mmHg</span>. Es un factor de riesgo principal para enfermedades cardiovasculares, renales y cerebrovasculares.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="clasificacion" class="section">
+        <div class="container">
+            <h2 class="section-title">📊 Clasificación de la Presión Arterial</h2>
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon classification-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="card-title">Categorías según cifras (mmHg)</h3>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li><strong>Óptima:</strong> &lt; 120/80</li>
+                        <li><strong>Normal:</strong> 120-129 / 80-84</li>
+                        <li><strong>Normal-Alta:</strong> 130-139 / 85-89</li>
+                        <li><strong>HTA Grado 1:</strong> 140-159 / 90-99</li>
+                        <li><strong>HTA Grado 2:</strong> 160-179 / 100-109</li>
+                        <li><strong>HTA Grado 3:</strong> ≥ 180 / ≥ 110</li>
+                        <li><strong>HTA Sistólica Aislada:</strong> ≥ 140 / &lt; 90</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="farmacos" class="section">
+        <div class="container">
+            <h2 class="section-title">💊 Principales Grupos Farmacológicos</h2>
+            
+            <div class="tabs">
+                <div class="tab active" onclick="openTab(event, 'betabloqueantes')">Betabloqueantes</div>
+                <div class="tab" onclick="openTab(event, 'calcio')">Bloq. Canal de Calcio</div>
+                <div class="tab" onclick="openTab(event, 'diureticos')">Diuréticos</div>
+                <div class="tab" onclick="openTab(event, 'iecas')">IECA</div>
+                <div class="tab" onclick="openTab(event, 'vasodilatadores')">Vasodilatadores</div>
+                <div class="tab" onclick="openTab(event, 'centrales')">Acción Central</div>
+            </div>
+            
+            <div id="betabloqueantes" class="tab-content active">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon drug-icon">
+                            <i class="fas fa-pills"></i>
+                        </div>
+                        <h3 class="card-title">Antiadrenérgicos o Betabloqueantes</h3>
+                    </div>
+                    <div class="card-content">
+                        <h4>Mecanismo de Acción</h4>
+                        <p>Disminuyen el gasto cardíaco al reducir la frecuencia y el inotropismo. Bloquean la liberación de renina y reducen la descarga simpática.</p>
+                        
+                        <h4>Clasificación y Ejemplos</h4>
+                        <ul>
+                            <li><strong>Cardioselectivos:</strong> Atenolol, Metoprolol, Bisoprolol.</li>
+                            <li><strong>No Cardioselectivos:</strong> Propranolol, Nadolol.</li>
+                            <li><strong>Bloqueantes Alfa y Beta:</strong> Carvedilol, Labetalol.</li>
+                        </ul>
+
+                        <h4>Efectos Secundarios</h4>
+                        <ul>
+                            <li><span class="highlight">Bradicardia</span>, insuficiencia cardíaca.</li>
+                            <li><span class="highlight">Broncoespasmo</span> (especialmente los no selectivos).</li>
+                            <li>Enmascaran hipoglucemia en diabéticos.</li>
+                            <li>Fatiga, impotencia, pesadillas.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="calcio" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon drug-icon">
+                            <i class="fas fa-pills"></i>
+                        </div>
+                        <h3 class="card-title">Bloqueantes de los Canales de Calcio</h3>
+                    </div>
+                    <div class="card-content">
+                        <h4>Mecanismo de Acción</h4>
+                        <p>Bloquean la entrada de calcio a la célula, dilatando las arterias coronarias y periféricas, disminuyendo la resistencia vascular y la presión arterial.</p>
+                        
+                        <h4>Clasificación y Ejemplos</h4>
+                        <ul>
+                            <li><strong>Dihidropiridínicos:</strong> Nifedipino, Amlodipino, Felodipino.</li>
+                            <li><strong>No Dihidropiridínicos:</strong> Verapamilo, Diltiazem.</li>
+                        </ul>
+
+                        <h4>Efectos Secundarios</h4>
+                        <ul>
+                            <li><strong>Dihidropiridínicos:</strong> <span class="highlight">Edema periférico</span>, cefalea, rubor, hipotensión.</li>
+                            <li><strong>No Dihidropiridínicos:</strong> <span class="highlight">Estreñimiento</span> (Verapamilo), bradicardia.</li>
+                            <li>Pueden causar bloqueo cardiaco.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="diureticos" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon drug-icon">
+                            <i class="fas fa-pills"></i>
+                        </div>
+                        <h3 class="card-title">Diuréticos</h3>
+                    </div>
+                    <div class="card-content">
+                        <h4>Mecanismo de Acción</h4>
+                        <p>Aumentan la excreción de sodio y agua por el riñón, reduciendo el volumen plasmático y la presión arterial. Producen un efecto vasodilatador directo.</p>
+                        
+                        <table class="drug-table">
+                            <thead>
+                                <tr>
+                                    <th>Tipo</th>
+                                    <th>Ejemplos</th>
+                                    <th>Potencia</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Tiazídicos</strong></td>
+                                    <td>Hidroclorotiazida, Clortalidona</td>
+                                    <td>Media</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>De Asa</strong></td>
+                                    <td>Furosemida, Torasemida</td>
+                                    <td>Alta</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Ahorrad. de K+</strong></td>
+                                    <td>Espironolactona, Amiloride</td>
+                                    <td>Baja</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h4>Efectos Secundarios</h4>
+                        <ul>
+                            <li><span class="highlight">Hipopotasemia</span> (excepto los ahorradores de K+).</li>
+                            <li><span class="highlight">Hiperuricemia</span> (puede precipitar gota).</li>
+                            <li>Hiperglucemia, aumento de lípidos.</li>
+                            <li>Deshidratación, alteraciones electrolíticas.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="iecas" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon drug-icon">
+                            <i class="fas fa-pills"></i>
+                        </div>
+                        <h3 class="card-title">IECA (Inhibidores de la Enzima de Conversión de Angiotensina)</h3>
+                    </div>
+                    <div class="card-content">
+                        <h4>Mecanismo de Acción</h4>
+                        <p>Inhiben la enzima que convierte la angiotensina I en angiotensina II (un potente vasoconstrictor), disminuyendo la resistencia vascular periférica y la presión arterial.</p>
+                        
+                        <h4>Clasificación y Ejemplos</h4>
+                        <ul>
+                            <li><strong>Grupo Sulfhidrilo:</strong> Captopril.</li>
+                            <li><strong>Grupo Carboxilo:</strong> Enalapril, Lisinopril.</li>
+                            <li><strong>Grupo Fosforilo:</strong> Fosinopril.</li>
+                        </ul>
+
+                        <h4>Efectos Secundarios</h4>
+                        <ul>
+                            <li><span class="highlight">Tos seca</span> (por acumulación de bradicinina).</li>
+                            <li><span class="highlight">Hipotensión</span>, mareos.</li>
+                            <li>Hiperpotasemia (riesgo mayor con diuréticos ahorradores de K+).</li>
+                            <li>Angioedema (raro pero grave).</li>
+                            <li><strong>Contraindicados en el embarazo.</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="vasodilatadores" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon drug-icon">
+                            <i class="fas fa-pills"></i>
+                        </div>
+                        <h3 class="card-title">Vasodilatadores Directos</h3>
+                    </div>
+                    <div class="card-content">
+                        <h4>Mecanismo de Acción</h4>
+                        <p>Actúan directamente sobre la musculatura lisa de las arteriolas, relajándolas y produciendo vasodilatación. Causan taquicardia refleja y retención de sal, por lo que se asocian a betabloqueantes y diuréticos.</p>
+                        
+                        <table class="drug-table">
+                            <thead>
+                                <tr>
+                                    <th>Fármaco</th>
+                                    <th>Vía</th>
+                                    <th>Características</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Hidralazina</strong></td>
+                                    <td>VO / IV</td>
+                                    <td>Efecto en 30-60 min, dura 12-16h. Cefalea, taquicardia.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Minoxidilo</strong></td>
+                                    <td>VO</td>
+                                    <td>Muy potente. Hirsutismo es un efecto secundario notable.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Nitroprusiato</strong></td>
+                                    <td>IV</td>
+                                    <td>Hipotensor más potente. Efecto inmediato. Uso en UCIs.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="centrales" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon drug-icon">
+                            <i class="fas fa-pills"></i>
+                        </div>
+                        <h3 class="card-title">Adrenérgicos de Acción Central</h3>
+                    </div>
+                    <div class="card-content">
+                        <h4>Mecanismo de Acción</h4>
+                        <p>Estimulan receptores alfa-2 en el sistema nervioso central, inhibiendo la respuesta adrenérgica simpática. Esto disminuye el tono adrenérgico, reduciendo el gasto cardíaco y la resistencia vascular periférica.</p>
+                        
+                        <h4>Ejemplos</h4>
+                        <ul>
+                            <li><strong>Clonidina</strong></li>
+                            <li><strong>Metildopa</strong></li>
+                            <li><strong>Guanfacina</strong></li>
+                        </ul>
+
+                        <h4>Efectos Secundarios</h4>
+                        <ul>
+                            <li><span class="highlight">Sedación</span> y sequedad de boca.</li>
+                            <li>Hipotensión ortostática.</li>
+                            <li>Depresión.</li>
+                            <li>Efecto rebote de hipertensión si se suspenden bruscamente.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Guía de Antihipertensivos</h3>
+                    <p>Una referencia visual para el manejo farmacológico de la hipertensión.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Secciones</h3>
+                    <ul>
+                        <li><a href="#definicion">Definición</a></li>
+                        <li><a href="#clasificacion">Clasificación PA</a></li>
+                        <li><a href="#farmacos">Fármacos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Recursos</h3>
+                    <ul>
+                        <li><a href="#">Guías Clínicas</a></li>
+                        <li><a href="#">Farmacología Básica</a></li>
+                        <li><a href="#">Casos Clínicos</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Guía de Antihipertensivos. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <button class="print-button" onclick="window.print()" title="Imprimir o guardar como PDF">
+        <i class="fas fa-print"></i>
+    </button>
+    
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+            
+            tablinks = document.getElementsByClassName("tab");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+            
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -100px 0px' };
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.card').forEach(card => {
+            card.style.opacity = 0;
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
